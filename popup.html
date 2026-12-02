@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Work</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div class="art art-top"></div>
+    <div class="art art-bottom"></div>
+
+    <header class="topbar">
+      <button id="backBtn" class="icon-btn hidden" aria-label="Back">←</button>
+      <div class="brand-spacer"></div>
+      <button id="settingsBtn" class="icon-btn" aria-label="Timer settings">•••</button>
+    </header>
+
+    <!-- TIMER VIEW -->
+    <section id="timerView" class="view active">
+      <div class="eyebrow" id="phaseLabel">Focus Session</div>
+      <h1>Deep Work</h1>
+
+      <div class="timer-ring" id="timerRing">
+        <div class="timer-content">
+          <button id="timeDisplay" class="time time-button" title="Open timer settings">25:00</button>
+          <button id="modeBtn" class="mode-pill">
+            <span class="leaf">◒</span>
+            <span id="modeText">Focus mode</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="timer-actions">
+        <button id="pauseBtn" class="pause-btn" aria-label="Start or pause timer">
+          <span id="pauseIcon">▶</span>
+        </button>
+        <button id="resetBtn" class="reset-btn" aria-label="Reset timer">↻</button>
+      </div>
+
+      <div class="next-card">
+        <div>
+          <div class="muted">Up next</div>
+          <strong id="nextLabel">Short Break</strong>
+          <span id="nextDuration">5 min</span>
+        </div>
+        <div class="coffee" id="coffee">☕</div>
+      </div>
+
+      <button id="sitesBtn" class="manage-sites-btn">
+        <span>Blocked websites</span>
+        <span id="siteCount" class="count-badge">0</span>
+        <span>›</span>
+      </button>
+      
+<button id="analyticsBtn" class="manage-sites-btn">
+  <span>Productivity Analytics</span>
+  <span>↗</span>
+</button>
+
+    </section>
+
+    <!-- TIMER SETTINGS VIEW -->
+    <section id="settingsView" class="view settings-view">
+      <div class="eyebrow">Focus Settings</div>
+      <h1>Pomodoro Settings</h1>
+      <p class="subtitle">Customize every part of your focus and break cycle.</p>
+
+      <form id="pomodoroForm" class="duration-form">
+        <label for="focusInput">Deep Work</label>
+        <div class="duration-input-row"><input id="focusInput" type="number" min="1" max="180" step="1" inputmode="numeric"><span>minutes</span></div>
+
+        <label for="shortInput" class="setting-label">Short Break</label>
+        <div class="duration-input-row"><input id="shortInput" type="number" min="1" max="180" step="1" inputmode="numeric"><span>minutes</span></div>
+
+        <label for="longInput" class="setting-label">Long Break</label>
+        <div class="duration-input-row"><input id="longInput" type="number" min="1" max="180" step="1" inputmode="numeric"><span>minutes</span></div>
+
+        <label for="cyclesInput" class="setting-label">Long break after</label>
+        <div class="duration-input-row"><input id="cyclesInput" type="number" min="1" max="12" step="1" inputmode="numeric"><span>focus sessions</span></div>
+
+        <button type="submit" class="save-duration">Save Pomodoro settings</button>
+      </form>
+
+      <div class="preset-title">Quick focus durations</div>
+      <div class="duration-presets">
+        <button type="button" class="duration-preset" data-minutes="15">15 min</button>
+        <button type="button" class="duration-preset" data-minutes="25">25 min</button>
+        <button type="button" class="duration-preset" data-minutes="45">45 min</button>
+        <button type="button" class="duration-preset" data-minutes="60">60 min</button>
+      </div>
+
+      <div class="settings-note">
+        <strong>How it works</strong>
+        <span>Focus → Short Break → Focus → Long Break. Website blocking is active only during Deep Work.</span>
+      </div>
+    </section>
+
+    <!-- WEBSITES VIEW -->
+    <section id="sitesView" class="view sites-view">
+      <div class="eyebrow">Focus Settings</div>
+      <h1>Blocked Websites</h1>
+      <p class="subtitle">Add websites you want to stay away from during a focus session.</p>
+
+      <form id="siteForm" class="add-site-form">
+        <input id="siteInput" type="text" placeholder="e.g. youtube.com" autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+
+      <div class="quick-add-title">Quick add</div>
+      <div class="quick-add">
+        <button class="quick-chip" data-site="youtube.com">YouTube</button>
+        <button class="quick-chip" data-site="instagram.com">Instagram</button>
+        <button class="quick-chip" data-site="reddit.com">Reddit</button>
+        <button class="quick-chip" data-site="x.com">X</button>
+      </div>
+
+      <div class="sites-heading">
+        <span>Your blocked sites</span>
+        <button id="clearSitesBtn" class="text-btn">Clear all</button>
+      </div>
+      <div id="siteList" class="site-list"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">◉</div>
+        <strong>No websites blocked yet</strong>
+        <span>Add a domain above to build your distraction list.</span>
+      </div>
+    </section>
+    <!-- ANALYTICS VIEW -->
+    <section id="analyticsView" class="view analytics-view">
+      <div class="eyebrow">Your Progress</div>
+      <h1>Productivity Analytics</h1>
+      <p class="subtitle">Track your focus and distractions.</p>
+
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <span class="analytics-icon">⏱️</span>
+          <span class="analytics-label">Total Focus Time</span>
+          <strong id="analyticsFocusTime">0 min</strong>
+        </div>
+
+        <div class="analytics-card">
+          <span class="analytics-icon">✅</span>
+          <span class="analytics-label">Completed Sessions</span>
+          <strong id="analyticsSessions">0</strong>
+        </div>
+
+        <div class="analytics-card">
+          <span class="analytics-icon">🛡️</span>
+          <span class="analytics-label">Blocked Attempts</span>
+          <strong id="analyticsBlocked">0</strong>
+        </div>
+      </div>
+
+      <button id="refreshAnalyticsBtn" class="save-duration">
+        Refresh Analytics
+      </button>
+
+      <p id="analyticsStatus" class="settings-note">
+        Your productivity statistics will appear here.
+      </p>
+    </section>
+
+    <div id="toast" class="toast"></div>
+  </main>
+<script src="api.js"></script>
+<script src="popup.js"></script></body>
+</html>

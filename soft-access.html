@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Work — Soft Block</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #101114;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            padding: 24px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            padding: 32px;
+            background: #1b1c21;
+            border: 1px solid #303139;
+            border-radius: 20px;
+        }
+
+        .brand {
+            color: #a6e3a1;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #b4b4bd;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin: 22px 0 8px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            color: white;
+            background: #101114;
+            border: 1px solid #41424c;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #a6e3a1;
+            color: #101114;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 14px;
+            color: #f38ba8;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .note {
+            margin-top: 18px;
+            color: #9696a1;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <div class="brand">DEEP WORK</div>
+
+        <h1>Pause with purpose.</h1>
+
+        <p class="subtitle">
+            This website has a Soft Block. Tell us what you need it for
+            and choose a limited access period.
+        </p>
+
+        <form id="accessForm">
+            <label for="task">What task will you do?</label>
+            <input
+                id="task"
+                type="text"
+                placeholder="e.g. Watch a Java tutorial"
+                maxlength="200"
+                required
+            >
+
+            <label for="duration">How long do you need?</label>
+            <select id="duration" required>
+                <option value="5">5 minutes</option>
+                <option value="10">10 minutes</option>
+                <option value="15" selected>15 minutes</option>
+                <option value="20">20 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60">60 minutes</option>
+            </select>
+
+            <button id="grantButton" type="submit">
+                Request temporary access
+            </button>
+
+            <p id="message" role="status"></p>
+        </form>
+
+        <p class="note">
+            Access should end automatically when your selected time expires.
+            Reminders will help you stay accountable.
+        </p>
+    </main>
+
+    <script src="soft-access.js"></script>
+</body>
+</html>
